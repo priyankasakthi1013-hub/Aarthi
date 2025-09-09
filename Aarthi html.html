@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aarthi Home Beautician Service</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff0f5;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #d63384;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 22px;
+    }
+    .container {
+      max-width: 500px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+    input, select, textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background: #d63384;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background: #b12a6e;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  🌸 Aarthi Home Beautician Service 🌸
+</header>
+
+<div class="container">
+  <h2>Book Your Appointment</h2>
+  <form id="bookingForm">
+    <label>Name</label>
+    <input type="text" id="name" required>
+
+    <label>Phone</label>
+    <input type="tel" id="phone" required>
+
+    <label>Address</label>
+    <textarea id="address" rows="3" required></textarea>
+
+    <label>Date</label>
+    <input type="date" id="date" required>
+
+    <label>Time</label>
+    <input type="time" id="time" required>
+
+    <label>Choose Services</label>
+    <input type="checkbox" name="service" value="Facial (₹500)"> Facial (₹500)<br>
+    <input type="checkbox" name="service" value="Bridal Makeup (₹3000)"> Bridal Makeup (₹3000)<br>
+    <input type="checkbox" name="service" value="Hair Spa (₹800)"> Hair Spa (₹800)<br>
+    <input type="checkbox" name="service" value="Threading & Waxing (₹400)"> Threading & Waxing (₹400)<br>
+
+    <label>Preferred Beautician</label>
+    <select id="beautician">
+      <option value="Any Available">Any Available</option>
+      <option value="Aarthi">Aarthi</option>
+      <option value="Priya">Priya</option>
+      <option value="Meena">Meena</option>
+    </select>
+
+    <label>Payment Method</label>
+    <select id="payment">
+      <option value="Cash">Cash</option>
+      <option value="UPI">UPI</option>
+      <option value="Card">Card</option>
+    </select>
+
+    <button type="submit">Submit Booking</button>
+  </form>
+</div>
+
+<script>
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+  let address = document.getElementById("address").value;
+  let date = document.getElementById("date").value;
+  let time = document.getElementById("time").value;
+  let beautician = document.getElementById("beautician").value;
+  let payment = document.getElementById("payment").value;
+
+  // Get selected services
+  let services = [];
+  let checkboxes = document.querySelectorAll('input[name="service"]:checked');
+  checkboxes.forEach((box) => services.push(box.value));
+
+  if(services.length === 0){
+    alert("Please select at least one service!");
+    return;
+  }
+
+  let message = `💇‍♀️ New Booking%0A
+  Name: ${name}%0A
+  Phone: ${phone}%0A
+  Address: ${address}%0A
+  Date: ${date}%0A
+  Time: ${time}%0A
+  Services: ${services.join(", ")}%0A
+  Preferred Beautician: ${beautician}%0A
+  Payment Method: ${payment}`;
+
+  // WhatsApp API
+  let url = `https://wa.me/919042823076?text=${message}`;
+  window.open(url, "_blank");
+});
+</script>
+
+</body>
+</html>
